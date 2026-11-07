@@ -1,6 +1,7 @@
 
 using System.Text;
 using HRMS.DbContexts;
+using HRMS.Exceptions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -18,6 +19,10 @@ namespace HRMS
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+
+            // Global exception handling
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+            builder.Services.AddProblemDetails();
 
             builder.Services.AddEndpointsApiExplorer();
 
@@ -50,9 +55,11 @@ namespace HRMS
                 app.UseSwaggerUI();
             }
 
+            app.UseExceptionHandler();
+
             app.UseHttpsRedirection();
 
-            app.UseAuthentication();
+            app.UseAuthentication();            
             app.UseAuthorization();
 
 

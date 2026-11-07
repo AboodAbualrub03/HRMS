@@ -13,7 +13,7 @@ namespace HRMS.Migrations
 {
     [DbContext(typeof(HRMSContext))]
     [Migration("20261026175613_init")]
-    partial class init
+    partial class Init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

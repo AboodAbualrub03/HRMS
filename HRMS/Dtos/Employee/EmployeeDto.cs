@@ -5,7 +5,7 @@
     public class EmployeeDto
     {
         public long Id { get; set; }
-        public string FullName { get; set; }
+        public string FullName { get; set; } = string.Empty;
         public long? PositionId { get; set; }
         public string? PositionName { get; set; }
         public DateTime BirthDate { get; set; }
@@ -17,7 +17,7 @@
         public long? ManagerId { get; set; }
         public string? ManagerName { get; set; }
 
-
+        public long? UserId { get; set; }
 
     }
 }

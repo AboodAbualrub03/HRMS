@@ -8,15 +8,15 @@ namespace HRMS.Models
         public long Id { get; set; }
 
         [MaxLength(50)]
-        public string FirstName { get; set; }
+        public string FirstName { get; set; } = string.Empty;
         [MaxLength(50)]
-        public string LastName { get; set; }
+        public string LastName { get; set; } = string.Empty;
         [MaxLength(50)]
         public string? Email { get; set; }
        
         [Required]
         public DateTime BirthDate { get; set; }
-        public string PhoneNumber { get; set; } 
+        public string PhoneNumber { get; set; } = string.Empty;
         public bool IsActive { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime? EndDate { get; set; }
@@ -33,6 +33,11 @@ namespace HRMS.Models
         [ForeignKey("Lookups")]
         public long? PositionId { get; set; }
         public Lookup? Lookups { get; set; }
+
+        [ForeignKey("User")]
+        public long? UserId { get; set; }
+
+        public User? User { get; set; }
 
 
     }

@@ -8,11 +8,11 @@ namespace HRMS.Dtos.Departments
 
         [Required]
         [StringLength(50,MinimumLength = 2)]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         [Required]
         [StringLength(500,MinimumLength = 10)]
-        public string Description { get; set; }
+        public string Description { get; set; } = string.Empty;
 
         public int? FloorNumber { get; set; }
     }

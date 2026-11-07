@@ -7,9 +7,9 @@ namespace HRMS.Models
         public long Id { get; set; }
 
         [MaxLength(100)]
-        public string Username { get; set; }
+        public string Username { get; set; } = string.Empty;
 
-        public string HashedPassword { get; set; }
+        public string HashedPassword { get; set; } = string.Empty;
 
         public bool IsAdmin { get; set; }
 

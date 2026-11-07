@@ -4,10 +4,12 @@ using System.Text;
 using BCrypt.Net;
 using HRMS.DbContexts;
 using HRMS.Dtos.Auth;
+using HRMS.Exceptions;
 using HRMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 namespace HRMS.Controllers
@@ -33,14 +35,14 @@ namespace HRMS.Controllers
             var user = _context.Users.FirstOrDefault(x=>x.Username.ToUpper() == loginDto.Username.ToUpper());
             if(user == null )
             {
-                return Unauthorized(new Exception("Invalid Username Or Password"));
+                throw new UnauthorizedException("Invalid Username Or Password");
 
             }
 
             
             if(!BCrypt.Net.BCrypt.Verify(loginDto.Password,user.HashedPassword))
             {
-                return Unauthorized(new Exception("Invalid Username Or Password"));
+                throw new UnauthorizedException("Invalid Username Or Password");
             }
 
 
@@ -66,7 +68,10 @@ namespace HRMS.Controllers
             }
             else
             {
-                // 
+                var employee = _context.Employees.Include(e => e.Lookups).FirstOrDefault(x => x.UserId == user.Id);
+                var roleName = employee?.Lookups?.Name ?? "Employee";
+                claims.Add(new Claim(ClaimTypes.Role, roleName));
+
             }
 
             //Signing Token => Secret Key

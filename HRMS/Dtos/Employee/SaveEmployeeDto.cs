@@ -8,11 +8,11 @@ namespace HRMS.Dtos.Employee
 
         [Required]
         [StringLength(50, MinimumLength = 2)]
-        public string FirstName { get; set; }
+        public string FirstName { get; set; } = string.Empty;
 
         [Required]
         [StringLength(50, MinimumLength = 2)]
-        public string LastName { get; set; }
+        public string LastName { get; set; } = string.Empty;
 
         [EmailAddress]
         public string? Email { get; set; } // Optinal / Nullable (null)
@@ -27,7 +27,7 @@ namespace HRMS.Dtos.Employee
         public DateTime? BirthDate { get; set; }
 
         [Required]
-        public string PhoneNumber { get; set; } // 07, +962
+        public string PhoneNumber { get; set; } = string.Empty; // 07, +962
 
         public bool IsActive { get; set; } = true;
 
