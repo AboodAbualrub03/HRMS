@@ -2,16 +2,24 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, ViewChild, viewChild } from '@angular/core';
 import { FormControl,FormGroup,ReactiveFormsModule,Validators } from '@angular/forms';
 import { isActive } from '@angular/router';
+import{DatePipe} from '@angular/common'
+import{NgxPaginationModule} from 'ngx-pagination'
 @Component({
-  imports: [CommonModule,ReactiveFormsModule],
+  imports: [CommonModule,ReactiveFormsModule,NgxPaginationModule],
+  providers:[DatePipe],
   selector: 'app-employees',
   styleUrl: './employees.component.css',
   templateUrl: './employees.component.html',
 })
 export class EmployeesComponent {
 
+  constructor(private _datePipe:DatePipe)
+  {
 
+  }
   @ViewChild('closeBtn')closeBtn:ElementRef | undefined;
+
+  paginationConfig = {itemsPerPage: 5, currentPage: 1};
 
   employeesTableColumns:string[] = [
     "Name",
@@ -53,6 +61,12 @@ employees: Employee[] = [
       email: 'Emp5@gmail.com', salary: 800, isActive: true, phoneNumber: "+9625458852",
       positionId: 2, positionName: 'HR', departmentId: 2, departmentName: 'HR', userId: 5,
       managerId: 2, managerName: "Emp 2"
+    },
+    {
+      id: 6, firstName: "Emp", lastName: "6", birthDate: new Date(2001, 11, 25), startDate: new Date(),
+      email: 'Emp6@gmail.com', salary: 800, isActive: true, phoneNumber: "+9625458852",
+      positionId: 2, positionName: 'HR', departmentId: 2, departmentName: 'HR', userId: 6,
+      managerId: 2, managerName: "Emp 2"
     }
   ]
 
@@ -92,7 +106,9 @@ employeeForm: FormGroup = new FormGroup({
   ]
 
   saveEmployee(){
-let emp : Employee = {
+    if(!this.employeeForm.value.id )//add employee
+      {
+      let emp : Employee = {
       id: (this.employees[this.employees.length - 1]?.id ?? 0) + 1,
       firstName: this.employeeForm.value.firstName,
       lastName: this.employeeForm.value.lastName,
@@ -110,14 +126,72 @@ let emp : Employee = {
       positionName: this.positions.find(x => x.id == this.employeeForm.value.positionId)?.name ?? '',
       isActive: this.employeeForm.value.isActive
     };
-    this.employees.push(emp);
+
+     this.employees.push(emp);
     this.closeBtn?.nativeElement.click();
     this.resetForm();
+    }
+    //update employee
+    else{
+       let index = this.employees.findIndex(x => x.id == this.employeeForm.value.id);
+       this.employees[index].firstName = this.employeeForm.value.firstName;
+        this.employees[index].lastName = this.employeeForm.value.lastName;
+        this.employees[index].email = this.employeeForm.value.email;
+        this.employees[index].birthDate = this.employeeForm.value.birthDate;
+        this.employees[index].salary = this.employeeForm.value.salary;
+        this.employees[index].phoneNumber = this.employeeForm.value.phoneNumber;
+        this.employees[index].startDate = this.employeeForm.value.startDate;
+        this.employees[index].endDate = this.employeeForm.value.endDate;
+        this.employees[index].departmentId = this.employeeForm.value.departmentId;
+        this.employees[index].departmentName = this.departments.find(x => x.id == this.employeeForm.value.departmentId)?.name;
+        this.employees[index].managerId = this.employeeForm.value.managerId;
+        this.employees[index].managerName = this.managers.find(x => x.id == this.employeeForm.value.managerId)?.name;
+        this.employees[index].positionId = this.employeeForm.value.positionId;
+        this.employees[index].positionName = this.positions.find(x => x.id == this.employeeForm.value.positionId)?.name ?? '';
+        this.employees[index].isActive = this.employeeForm.value.isActive;
+        
+        this.closeBtn?.nativeElement.click();
+        this.resetForm();
+    }
+
+   
   }
   resetForm(){
     this.employeeForm.reset({
       isActive:false
     })
+  }
+  loadEmployeeForm(id:number){
+    let employee = this.employees.find(x => x.id == id);
+    if(employee){
+      this.employeeForm.patchValue({
+        id:employee.id,
+        firstName:employee.firstName,
+        lastName:employee.lastName,
+        email:employee.email,
+        birthDate:this._datePipe.transform(employee.birthDate, 'yyyy-MM-dd'),
+        salary:employee.salary,
+        phoneNumber:employee.phoneNumber,
+        startDate:this._datePipe.transform(employee.startDate, 'yyyy-MM-dd'),
+        endDate:this._datePipe.transform(employee.endDate, 'yyyy-MM-dd'),
+        departmentId:employee.departmentId,
+        managerId:employee.managerId,
+        positionId:employee.positionId,
+        isActive:employee.isActive
+    });
+    }
+  }
+
+  removeEmployee(id:number){
+ 
+     //   this.employees = this.employees.filter(x => x.id != id);
+     let index = this.employees.findIndex(x => x.id == id);
+     this.employees.splice(index,1);
+  }
+
+  changePage(page: number) {
+    this.paginationConfig.currentPage = page;
+    
   }
 }
 

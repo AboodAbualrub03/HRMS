@@ -54,7 +54,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (employee of employees; track employee.id) {
+          @for (employee of employees | paginate:paginationConfig ; track employee.id) {
             <tr>
               <td>{{ employee.firstName }} {{ employee.lastName }}</td>
               <td>{{ employee.positionName }}</td>
@@ -72,10 +72,25 @@
               <td>{{ employee.salary | currency: 'USD' }}</td>
               <td>{{ employee.departmentName }}</td>
               <td>{{ employee.managerName }}</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-success"
+                  data-bs-toggle="modal"
+                  data-bs-target="#saveEmployeeModal"
+                  (click)="loadEmployeeForm(employee.id)"
+                >
+                  <i class="bi bi-pencil-fill"></i>
+                </button>
+                <button type="button" class="btn btn-outline-danger ms-2">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+              </td>
             </tr>
           }
         </tbody>
       </table>
+      <pagination-controls (pageChange)="changePage($event)"  class="text-end mt-2"></pagination-controls>
     </div>
   </div>
 </div>
@@ -95,7 +110,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <form [formGroup]="employeeForm"  >
+        <form [formGroup]="employeeForm">
           <div class="row align-end">
             <div class="col-lg-4 col-md-4 col-sm-12">
               <label for="firstName" class="form-label">First Name </label>
@@ -210,17 +225,30 @@
                   id="isActive"
                   formControlName="isActive"
                 />
-                <label class="form-check-label" for="isActive"
-                  >Status</label
-                >
+                <label class="form-check-label" for="isActive">Status</label>
               </div>
             </div>
           </div>
         </form>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id = "closeBtn" #closeBtn>Close</button>
-        <button type="button" class="btn btn-primary" [disabled]="employeeForm.invalid" (click)="saveEmployee()">Save changes</button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal"
+          id="closeBtn"
+          #closeBtn
+        >
+          Close
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="employeeForm.invalid"
+          (click)="saveEmployee()"
+        >
+          Save changes
+        </button>
       </div>
     </div>
   </div>
