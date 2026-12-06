@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HRMS.Controllers
 {
-    [Authorize]
+   // [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class DepartmentsController : ControllerBase
@@ -57,7 +57,7 @@ namespace HRMS.Controllers
             return Ok(data);
         }
 
-        [Authorize(Roles = "Admin,HR")]
+      //  [Authorize(Roles = "Admin,HR")]
         [HttpPost]
         public IActionResult Create([FromBody] SaveDepartmentDto departmentDto)
         {
@@ -74,7 +74,7 @@ namespace HRMS.Controllers
             return Ok(dep.Id);
         }
 
-        [Authorize(Roles = "Admin,HR")]
+      //  [Authorize(Roles = "Admin,HR")]
         [HttpPut("{id:long}")]
         public IActionResult Update(long id, SaveDepartmentDto departmentDto)
         {
@@ -98,7 +98,7 @@ namespace HRMS.Controllers
             return Ok();
         }
 
-        [Authorize(Roles = "Admin,HR")]
+     //   [Authorize(Roles = "Admin,HR")]
         [HttpDelete("{id:long}")]
         public IActionResult Delete(long id)
         {

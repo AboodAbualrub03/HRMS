@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HRMS.Controllers
 {
-    [Authorize]
+   // [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class EmployeesController : ControllerBase
@@ -20,14 +20,14 @@ namespace HRMS.Controllers
             _dbContext = dbContext;
         }
 
-        [Authorize(Roles = "Admin,HR")]
+        //[Authorize(Roles = "Admin,HR")]
         [HttpGet]
         public IActionResult GetByCriteria([FromQuery] SearchEmployeeDto searchEmployeeDto)
         {
             //Extracted from token
-            var role = User.FindFirst(ClaimTypes.Role)?.Value;
+            //var role = User.FindFirst(ClaimTypes.Role)?.Value;
 
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            // var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             var data = from emp in _dbContext.Employees
                        from dep in _dbContext.Departments.Where(x => x.Id == emp.DepartmentId).DefaultIfEmpty()
@@ -41,6 +41,8 @@ namespace HRMS.Controllers
                        {
                            Id = emp.Id,
                            FullName = emp.FirstName + " " + emp.LastName,
+                           FirstName = emp.FirstName,
+                           LastName = emp.LastName,
                            PositionId = emp.PositionId,
                            PositionName = lookup.Name,
                            BirthDate = emp.BirthDate,
@@ -51,14 +53,17 @@ namespace HRMS.Controllers
                            DepartmentName = dep.Name,
                            ManagerId = man.Id,
                            ManagerName = man.FirstName + " " + man.LastName,
-                           UserId = emp.UserId
+                           UserId = emp.UserId,
+                           Email = emp.Email,
+                           PhoneNumber = emp.PhoneNumber,
+                           IsActive = emp.IsActive
 
                        };
 
-            if (role?.ToUpper() != "ADMIN" && role?.ToUpper() != "HR")
-            {
-                data = data.Where(x => x.UserId == long.Parse(userId!));
-            }
+            //if (role?.ToUpper() != "ADMIN" && role?.ToUpper() != "HR")
+            //{
+            //    data = data.Where(x => x.UserId == long.Parse(userId!));
+            //}
 
             return Ok(data);
         }
@@ -90,7 +95,7 @@ namespace HRMS.Controllers
             return Ok(data);
         }
 
-        [Authorize(Roles = "Admin,HR")]
+       // [Authorize(Roles = "Admin,HR")]
         [HttpPost]
         public IActionResult Create([FromBody] SaveEmployeeDto employeeDto)
         {
@@ -141,7 +146,7 @@ namespace HRMS.Controllers
             return Ok(employee.Id);
         }
 
-        [Authorize(Roles = "Admin,HR")]
+      //  [Authorize(Roles = "Admin,HR")]
         [HttpPut("{id:long}")]
         public IActionResult Update(long id, SaveEmployeeDto employeeDto)
         {
@@ -178,7 +183,7 @@ namespace HRMS.Controllers
             return Ok();
         }
 
-        [Authorize(Roles = "Admin,HR")]
+      //  [Authorize(Roles = "Admin,HR")]
         [HttpDelete("{id:long}")]
         public IActionResult Delete(long id)
         {

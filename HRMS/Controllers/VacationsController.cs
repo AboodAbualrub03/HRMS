@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HRMS.Controllers
 {
-    [Authorize]
+  //  [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class VacationsController : ControllerBase
@@ -20,7 +20,7 @@ namespace HRMS.Controllers
             _dbContext = dbContext;
         }
 
-        [Authorize(Roles = "Admin,HR")]
+     //   [Authorize(Roles = "Admin,HR")]
         [HttpGet]
         public IActionResult GetByCriteria([FromQuery] VacationsFilterDto vacationsFilterDto)
         {
@@ -86,7 +86,7 @@ namespace HRMS.Controllers
             return Ok(data);
         }
 
-        [Authorize(Roles = "Admin,HR")]
+   //     [Authorize(Roles = "Admin,HR")]
         [HttpPost]
         public IActionResult Create([FromBody] SaveVacationDto saveVacationDto)
         {
@@ -110,7 +110,7 @@ namespace HRMS.Controllers
             return Ok(vacation.Id);
         }
 
-        [Authorize(Roles = "Admin,HR")]
+  //      [Authorize(Roles = "Admin,HR")]
         [HttpPut("{id:long}")]
         public IActionResult Update(long id, [FromBody] SaveVacationDto saveVacationDto)
         {
@@ -140,7 +140,7 @@ namespace HRMS.Controllers
             return Ok();
         }
 
-        [Authorize(Roles = "Admin,HR")]
+    //    [Authorize(Roles = "Admin,HR")]
         [HttpDelete("{id:long}")]
         public IActionResult Delete(long id)
         {
