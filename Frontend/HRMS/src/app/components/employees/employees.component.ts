@@ -4,8 +4,9 @@ import { FormControl,FormGroup,ReactiveFormsModule,Validators } from '@angular/f
 import { isActive } from '@angular/router';
 import{DatePipe} from '@angular/common'
 import{NgxPaginationModule} from 'ngx-pagination'
+import { ConfirmationDialogComponent } from '../../shared-components/confirmation-dialog/confirmation-dialog.component';
 @Component({
-  imports: [CommonModule,ReactiveFormsModule,NgxPaginationModule],
+  imports: [CommonModule,ReactiveFormsModule,NgxPaginationModule,ConfirmationDialogComponent],
   providers:[DatePipe],
   selector: 'app-employees',
   styleUrl: './employees.component.css',
@@ -18,6 +19,15 @@ export class EmployeesComponent {
 
   }
   @ViewChild('closeBtn')closeBtn:ElementRef | undefined;
+
+  showConfirmDialog : boolean = false;
+
+  employeeIdToBeDeleted : number | null = null;
+
+  deleteDialogTitle:string = "Employee Delete Confirmation";
+  deleteDialogBody:string = "Are you sure you want to delete this employee?";
+
+
 
   paginationConfig = {itemsPerPage: 5, currentPage: 1};
 
@@ -182,18 +192,32 @@ employeeForm: FormGroup = new FormGroup({
     }
   }
 
-  removeEmployee(id:number){
+  removeEmployee(){
  
      //   this.employees = this.employees.filter(x => x.id != id);
-     let index = this.employees.findIndex(x => x.id == id);
+     let index = this.employees.findIndex(x => x.id == this.employeeIdToBeDeleted);
      this.employees.splice(index,1);
   }
+ displayConfirmDialog(id:number){
+  this.employeeIdToBeDeleted = id;
+  this.showConfirmDialog = true;
 
+ }
   changePage(page: number) {
     this.paginationConfig.currentPage = page;
     
   }
+
+  confirmEmployeeDelete(isConfirmed:boolean){
+    if(isConfirmed){
+      this.removeEmployee();
+    }
+    this.employeeIdToBeDeleted = null;
+    this.showConfirmDialog = false;
+    
 }
+}
+
 
 
 interface Employee{
